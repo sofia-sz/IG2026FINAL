@@ -1,2 +1,7 @@
-# IG2026FINAL
-Final de la materia Informática General de la carrera Artes Multimediales de la UNA.
+'X' es una página de difusión sobre animación independiente con foco en la escena local. 
+
+Información académica
+Alumna: Sofía Antonella Suárez
+Materia: Informática General (Turno Noche)
+Carrera: Licenciatura en Artes Multimediales
+Institución: Universidad Nacional de las Artes (UNA)
