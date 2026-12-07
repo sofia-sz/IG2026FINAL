@@ -16,41 +16,84 @@
   <link href="css/estilos.css" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <nav aria-label="Navegación principal">
-      <ul class="nav justify-content-center gap-3 py-3">
-        <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Inicio</a></li>
-        <li class="nav-item dropdown">
-          <a class="nav-link" href="circuito/index.html">Circuito</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="circuito/produccion.html">Producción</a></li>
-            <li><a class="dropdown-item" href="circuito/circulacion.html">Circulación</a></li>
-          </ul>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link" href="escena-argentina/index.html">Escena Argentina</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="escena-argentina/cronologia.html">Cronología</a></li>
-            <li><a class="dropdown-item" href="escena-argentina/estudios-y-artistas.html">Estudios y Artistas</a></li>
-            <li><a class="dropdown-item" href="escena-argentina/festivales-y-comunidades.html">Festivales y Comunidades</a></li>
-          </ul>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
-        <li class="nav-item dropdown">
-          <a class="nav-link" href="aprender/index.html">Aprender</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="aprender/tablero.html">Tablero</a></li>
-            <li><a class="dropdown-item" href="aprender/recursos.html">Recursos</a></li>
-          </ul>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-        <li class="nav-item"><a class="nav-link" href="creditos.html">Créditos</a></li>
-      </ul>
-    </nav>
-  </header>
-  <main>
-    <h1>Inicio</h1>
-  </main>
+  <div class="pagina">
+    <header>
+        <nav aria-label="Navegación principal">
+            <ul class="nav justify-content-center gap-3">
+              <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Inicio</a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link" href="circuito/index.html">Circuito</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="circuito/produccion.html">Producción</a></li>
+                  <li><a class="dropdown-item" href="circuito/circulacion.html">Circulación</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link" href="escena-argentina/index.html">Escena Argentina</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="escena-argentina/cronologia.html">Cronología</a></li>
+                  <li><a class="dropdown-item" href="escena-argentina/estudios-y-artistas.html">Estudios y Artistas</a></li>
+                  <li><a class="dropdown-item" href="escena-argentina/festivales-y-comunidades.html">Festivales y Comunidades</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="explorar.html">Explorar</a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link" href="aprender/index.html">Aprender</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="aprender/tablero.html">Tablero</a></li>
+                  <li><a class="dropdown-item" href="aprender/recursos.html">Recursos</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+              <li class="nav-item"><a class="nav-link" href="creditos.html">Créditos</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+      <!-- Marco violeta: menú, video y título de la página -->
+      <div class="marco">
+
+        <!-- Video decorativo en bucle, silenciado y sin controles -->
+        <section class="hero">
+          <video class="hero-video" src="video/hero.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+        </section>
+
+        <h1 class="titulo-pagina">ANIMACIÓN INDEPENDIENTE</h1>
+      </div>
+
+      <p class="bajada"><span class="pendiente">[Bajada: pendiente]</span></p>
+
+      <!-- Bloque 1: qué es la animación y por qué está subestimada -->
+      <section class="bloque">
+        <h2><span class="pendiente">[Título bloque 1: pendiente]</span></h2>
+        <p><span class="pendiente">[Texto bloque 1: pendiente]</span></p>
+      </section>
+
+      <!-- Bloques 2 y 3 en dos columnas (en celular se apilan) -->
+      <section class="ejemplos">
+        <article class="bloque">
+          <h2><span class="pendiente">[Título bloque 2: pendiente]</span></h2>
+          <p><span class="pendiente">[Texto bloque 2: pendiente]</span></p>
+        </article>
+
+        <article class="bloque">
+          <h2><span class="pendiente">[Título bloque 3: pendiente]</span></h2>
+          <p><span class="pendiente">[Texto bloque 3: pendiente]</span></p>
+        </article>
+      </section>
+
+      <!-- Bloque 4: enlace a Escena Argentina -->
+      <section class="bloque">
+        <h2><span class="pendiente">[Título bloque 4: pendiente]</span></h2>
+        <p><a class="btn btn-primary" href="escena-argentina/index.html"><span class="pendiente">[Texto del enlace: pendiente]</span></a></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Trabajo práctico final · Informática General · Licenciatura en Artes Multimediales, UNA · 2026</p>
+    </footer>
+  </div>
+
   <script src="js/main.js"></script>
 </body>
 </html>

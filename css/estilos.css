@@ -1,4 +1,4 @@
-/* 6.1: Paleta y tipografías */
+/* 6.1: Paleta, tipografías y ancho de página */
 :root {
   --color-fondo: #FDFCFF;
   --color-texto: #1A1A1A;
@@ -9,14 +9,17 @@
 
   --fuente-titulos: "Sigmar", sans-serif;
   --fuente-texto: "Figtree", sans-serif;
+
+  --ancho-pagina: 1100px;
 }
 
 body {
-  background-color: var(--color-fondo);
+  background-color: #F2F1F5;
   color: var(--color-texto);
   font-family: var(--fuente-texto);
   font-size: 1rem;
   line-height: 1.5;
+  padding: 0 1rem;
 }
 
 /* 6.2: Variables de Bootstrap */
@@ -37,31 +40,94 @@ body {
   --bs-btn-active-border-color: #3E3282;
 }
 
-/* 6.3: Bloques y títulos */
-.bloque {
-  background-color: var(--color-superficie);
-  color: var(--color-texto);
-  padding: 1rem;
-  border-radius: 0.5rem;
+header {
+  background-color: var(--color-acento);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
+header .dropdown-menu {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+
+header .dropdown-menu li + li {
+  margin-top: 0.75rem;
+}
+
+header .dropdown-item {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: fit-content;
+  color: var(--color-acento);
+  background-color: transparent;
+  border: 0;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.3rem;
+  padding: 0.25rem 0.75rem;
+  white-space: nowrap;
+}
+
+header .dropdown-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+  pointer-events: none;
+}
+
+header .dropdown-item:hover,
+header .dropdown-item:focus,
+header .dropdown-item:focus-visible,
+header .dropdown-item:active {
+  background-color: transparent;
+}
+
+header .dropdown-item:hover,
+header .dropdown-item:focus-visible {
+   color: var(--color-superficie);
+}
+
+header .dropdown-item:hover::before,
+header .dropdown-item:focus-visible::before {
+  background-color: var(--color-acento);
+  animation: trazo-sketch 0.5s steps(1) infinite;
+}
+
+/* 6.3: Títulos (negros o grises) y bloques sin fondo */
 h1 {
   font-family: var(--fuente-titulos);
   font-weight: 400;
   font-size: 2.5rem;
   line-height: 1.2;
+  color: var(--color-texto);
 }
 
 h2 {
   font-size: 2rem;
   line-height: 1.2;
   font-weight: 700;
+  color: var(--color-texto);
 }
 
 h3 {
   font-size: 1.5rem;
   line-height: 1.3;
   font-weight: 700;
+  color: var(--color-texto-secundario);
+}
+
+.bloque {
+  padding: 1rem 1.5rem;
 }
 
 /* Menú desplegable: se abre con el mouse o con el teclado */
@@ -73,14 +139,130 @@ h3 {
   display: none;
   position: absolute;
   top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  left: -0.4rem;
+  transform: none;
   min-width: 14rem;
-  margin: 0;
+  padding-top: 0.75rem;
   z-index: 1000;
 }
 
 .nav-item.dropdown:hover .dropdown-menu,
 .nav-item.dropdown:focus-within .dropdown-menu {
   display: block;
+}
+
+/* Inicio: página centrada con márgenes blancos a los costados */
+.pagina {
+  max-width: var(--ancho-pagina);
+  margin: 0 auto;
+  padding: 0;
+  background-color: #FFFFFF;
+}
+
+/* Marco violeta: menú arriba, video en el medio y título abajo */
+.marco {
+  background-color: var(--color-acento);
+  margin-top: 0;
+  padding-bottom: 1.25rem;
+  border-radius: 0;
+}
+
+header .nav-link {
+  color: var(--color-superficie);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.3rem;
+  padding: 0.25rem 0.5rem;
+  position: relative;
+}
+
+header .nav-link:hover,
+header .nav-link:focus {
+  color: var(--color-superficie);
+  text-decoration: none;
+}
+
+header .nav-link::after {
+  content: "";
+  position: absolute;
+  inset: -0.000002rem -0.4rem;
+  border: 2px solid var(--color-superficie);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+  transform: rotate(-1deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+header .nav-link:hover::after,
+header .nav-link:focus-visible::after {
+  opacity: 1;
+  animation: trazo-sketch 0.5s steps(1) infinite;
+}
+
+@keyframes trazo-sketch {
+  0%   { border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px; transform: translate(0, 0) rotate(-1deg); }
+  40%  { border-radius: 252px 19px 228px 16px / 19px 228px 16px 252px; transform: translate(0.2px, -0.2px) rotate(-0.3deg); }
+  75%  { border-radius: 258px 17px 222px 14px / 17px 222px 18px 256px; transform: translate(-0.3px, 0.4px) rotate(-0.3deg); }
+  100% { border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px; transform: translate(0, 0) rotate(-1deg); }
+}
+
+.marco .hero {
+  padding: 0;
+}
+
+.hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.titulo-pagina {
+  color: var(--color-superficie);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+  margin: 1rem 0 0;
+  padding: 0 1.25rem;
+}
+
+.bajada {
+  font-size: 1.25rem;
+  color: var(--color-texto-secundario);
+  text-align: center;
+  max-width: 40rem;
+  margin: 2rem auto 0;
+  padding: 0 1.5rem;
+}
+
+main > section {
+  margin-bottom: 2rem;
+}
+
+.ejemplos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .ejemplos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Texto provisorio: se borra cuando el contenido esté escrito */
+.pendiente {
+  color: var(--color-texto);
+  font-weight: 400;
+}
+
+footer {
+  background-color: var(--color-acento);
+  color: var(--color-superficie);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
 }
