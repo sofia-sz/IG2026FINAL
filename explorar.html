@@ -75,18 +75,49 @@
 
       <!-- Los filtros (año, país y duración) se agregan en el paso de JavaScript de la galería -->
 
-      <!-- Galería provisoria: seis espacios para los cortos embebidos (en celular se apilan) -->
-      <section class="tarjetas">
-        <h2 class="visually-hidden">Galería de cortos</h2>
+      <!-- Galería -->
+      <section class="margen-lateral">
+        <h2 class="visually-hidden">Filtros de la galería</h2>
+        <div class="tarjetas tarjetas-cuatro">
+          <div class="mb-3">
+            <label for="filtro-anio" class="form-label">Año</label>
+            <select id="filtro-anio" class="form-select">
+              <option value="">Todos</option>
+            </select>
+          </div>
 
-        <!-- PROVISORIO: reemplazar cada tarjeta por un corto embebido -->
-        <article class="bloque"><h3>Corto provisorio 1</h3></article>
-        <article class="bloque"><h3>Corto provisorio 2</h3></article>
-        <article class="bloque"><h3>Corto provisorio 3</h3></article>
-        <article class="bloque"><h3>Corto provisorio 4</h3></article>
-        <article class="bloque"><h3>Corto provisorio 5</h3></article>
-        <article class="bloque"><h3>Corto provisorio 6</h3></article>
+          <div class="mb-3">
+            <label for="filtro-pais" class="form-label">País</label>
+            <select id="filtro-pais" class="form-select">
+              <option value="">Todos</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="filtro-tipo" class="form-label">Tipo</label>
+            <select id="filtro-tipo" class="form-select">
+              <option value="">Todos</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="filtro-estudiantil" class="form-label">Proyecto estudiantil</label>
+            <select id="filtro-estudiantil" class="form-select">
+              <option value="">No Filtrar</option>
+              <option value="true">Sí</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+        </div>
       </section>
+
+      <p id="sin-resultados" class="margen-lateral" hidden>No hay cortos que coincidan con esos filtros.</p>
+
+      <section class="margen-lateral">
+        <h2 class="visually-hidden">Galería de cortos</h2>
+        <div id="galeria" class="galeria"></div>
+      </section>
+    </main>
     </main>
 
     <footer>
@@ -96,5 +127,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/galeria.js"></script>
 </body>
 </html>
