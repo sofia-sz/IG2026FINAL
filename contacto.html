@@ -77,10 +77,43 @@
       <section class="tarjetas tarjetas-dos">
         <h2 class="visually-hidden">Contacto</h2>
 
-        <!-- PROVISORIO: reemplazar por el formulario -->
+        <!-- Formulario -->
         <article class="bloque">
-          <h3>Formulario de contacto</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <h3>Escribime</h3>
+          <form id="form-contacto" novalidate>
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="nombre" name="nombre" required aria-describedby="error-nombre">
+              <div id="error-nombre" class="invalid-feedback"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="correo" class="form-label">Correo</label>
+              <input type="email" class="form-control" id="correo" name="correo" required aria-describedby="error-correo">
+              <div id="error-correo" class="invalid-feedback"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="motivo" class="form-label">Motivo</label>
+              <select class="form-select" id="motivo" name="motivo" required aria-describedby="error-motivo">
+                <option value="">Elegí un motivo</option>
+                <option value="consulta">Consulta</option>
+                <option value="sugerencia">Sugerencia</option>
+                <option value="colaboracion">Colaboración</option>
+              </select>
+              <div id="error-motivo" class="invalid-feedback"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="mensaje" class="form-label">Mensaje</label>
+              <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required aria-describedby="error-mensaje"></textarea>
+              <div id="error-mensaje" class="invalid-feedback"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </form>
+
+          <div id="estado-envio" role="status" aria-live="polite"></div>
         </article>
 
         <!-- TEXTO PROVISORIO: reemplazar por el contenido final -->
@@ -98,5 +131,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/contacto.js"></script>
 </body>
 </html>

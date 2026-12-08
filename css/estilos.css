@@ -336,3 +336,22 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+.invalid-feedback {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.is-invalid {
+  border-color: var(--color-error);
+}
+
+.mensaje-error {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.mensaje-ok {
+  color: var(--color-acento);
+  font-weight: 700;
+}
