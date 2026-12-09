@@ -487,3 +487,36 @@ footer {
   padding-left: 1.5rem;
   padding-right: 1.5rem;
 }
+
+.glosario-definicion {
+  min-height: 15rem;
+  margin-top: 1.5rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--color-acento);
+  text-align: left;
+  scroll-margin-top: 5rem;
+}
+
+.glosario-definicion h3 {
+  color: var(--color-texto);
+}
+
+.glosario {
+  background-color: var(--color-superficie);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 767.98px) {
+  .glosario-definicion {
+    min-height: 35rem;
+  }
+}
+
+.glosario-definicion:empty {
+  min-height: 0;
+  margin-top: 0;
+  padding: 0;
+  border-left: 0;
+}
