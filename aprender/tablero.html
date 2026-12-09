@@ -78,6 +78,39 @@
         <h2>Lorem ipsum dolor sit amet</h2>
         <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
       </section>
+      <!-- PROVISORIO: textos de los botones y el título, reemplazar por los definitivos -->
+      <section class="bloque tablero">
+        <h2 class="visually-hidden">Tablero de animación</h2>
+
+        <div class="tablero-controles">
+          <label for="color">Color</label>
+          <input type="color" id="color" value="#5444AB">
+          <label for="papel-cebolla">
+            <input type="checkbox" id="papel-cebolla" checked>
+            Papel cebolla
+          </label>
+          <button type="button" id="agregar-frame" class="btn btn-primary">Agregar frame</button>
+          <button type="button" id="borrar-frame" class="btn btn-primary">Borrar frame</button>
+          <button type="button" id="deshacer" class="btn btn-primary">Deshacer</button>
+          <button type="button" id="reproducir" class="btn btn-primary">Reproducir</button>
+          <div class="control-velocidad">
+            <label for="velocidad">Velocidad</label>
+            <div class="control-velocidad-rango">
+              <output id="velocidad-valor" for="velocidad"></output>
+              <input type="range" id="velocidad" min="1" max="12" value="4">
+            </div>
+          </div>
+        </div>
+
+        <div id="lista-frames" class="lista-frames"></div>
+
+        <div id="grilla" class="grilla"></div>
+
+        <div class="tablero-exportar">
+          <button type="button" id="descargar-gif" class="btn btn-primary">Descargar GIF</button>
+          <p id="estado-gif" role="status" aria-live="polite"></p>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -87,5 +120,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
+  <!-- Librería para generar el GIF (solo en esta página) -->
+  <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+  <script src="../js/tablero.js"></script>
 </body>
 </html>
