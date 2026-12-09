@@ -214,6 +214,38 @@ header .navbar-toggler {
 
 .marco .hero {
   padding: 0;
+  position: relative;
+}
+
+/* Símbolo de pausa sobre el video del inicio (WCAG 2.2.2).
+   Se ve solo cuando el video está pausado; sigue accesible por teclado. */
+.pausa-video {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+}
+
+.pausa-video span {
+  display: block;
+  width: 6px;
+  height: 18px;
+  background-color: #FFFFFF;
+}
+
+.hero.en-pausa .pausa-video,
+.pausa-video:focus-visible {
+  opacity: 1;
+}
+
+.pausa-video:focus-visible {
+  outline: 2px solid var(--color-superficie);
+  outline-offset: 2px;
 }
 
 .hero-video,
@@ -529,7 +561,7 @@ footer {
   gap: 2rem 1rem;
   margin-bottom: 1rem;
 }
- 
+
 .lista-frames {
   display: flex;
   flex-wrap: wrap;
@@ -568,16 +600,16 @@ footer {
   border: 1px solid #E5E3EA;
   cursor: pointer;
 }
- 
+
 .tablero-exportar {
   text-align: center;
   margin-top: 1rem;
 }
- 
+
 .tablero-exportar p {
   margin: 1rem 0 0;
 }
- 
+
 /* Velocidad: la palabra y el slider comparten una fila, centrada con los botones.
    Los fps van encima del slider sin ocupar lugar en la fila. */
 .control-velocidad {
@@ -587,17 +619,17 @@ footer {
   flex-shrink: 0;
   white-space: nowrap;
 }
- 
+
 .control-velocidad label {
   margin: 0;
 }
- 
+
 .control-velocidad-rango {
   position: relative;
   display: flex;
   align-items: center;
 }
- 
+
 .control-velocidad-rango output {
   position: absolute;
   bottom: 100%;

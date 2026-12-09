@@ -1,4 +1,4 @@
-// Validación del formulario de contacto. Todavía no envía los datos.
+// Validación del formulario de contacto y envío a Formspree.
 const formulario = document.getElementById('form-contacto');
 const estado = document.getElementById('estado-envio');
 
@@ -57,7 +57,7 @@ function mostrarEstado(texto, clase) {
   estado.className = clase;
 }
 
-formulario.addEventListener('submit', function (evento) {
+formulario.addEventListener('submit', async function (evento) {
   evento.preventDefault();
 
   // Solo se validan los campos que tienen regla
@@ -79,7 +79,29 @@ formulario.addEventListener('submit', function (evento) {
     return;
   }
 
-  mostrarEstado('Los datos son válidos. El envío todavía no está conectado.', 'mensaje-ok');
+    // Envío a Formspree: la dirección está en el atributo action del formulario
+  const boton = formulario.querySelector('button[type="submit"]');
+  boton.disabled = true;
+  mostrarEstado('Enviando el mensaje...', 'mensaje-ok');
+
+  try {
+    const respuesta = await fetch(formulario.action, {
+      method: 'POST',
+      body: new FormData(formulario),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (!respuesta.ok) {
+      throw new Error('Respuesta ' + respuesta.status);
+    }
+
+    formulario.reset();
+    mostrarEstado('Mensaje enviado. Gracias por escribir.', 'mensaje-ok');
+  } catch (error) {
+    mostrarEstado('No pudimos enviar el mensaje. Revisá tu conexión e intentá de nuevo.', 'mensaje-error');
+  } finally {
+    boton.disabled = false;
+  }
 });
 
 // Revalida cada campo al salir de él, y corrige el error mientras se escribe
