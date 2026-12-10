@@ -639,3 +639,13 @@ footer {
   line-height: 1.2;
   white-space: nowrap;
 }
+
+/* Movimiento reducido: quien lo tiene activado en su sistema no ve las animaciones del menú */
+@media (prefers-reduced-motion: reduce) {
+  header .dropdown-item:hover::before,
+  header .dropdown-item:focus-visible::before,
+  header .nav-link:hover::after,
+  header .nav-link:focus-visible::after {
+    animation: none;
+  }
+}

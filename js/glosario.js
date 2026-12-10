@@ -51,20 +51,6 @@ boton.addEventListener('click', async function () {
   definicion.scrollIntoView({ block: 'start' });
 });
 
-// Crea un botón por término
-terminos.forEach(function (termino) {
-  const item = document.createElement('li');
-  const boton = document.createElement('button');
-  boton.type = 'button';
-  boton.className = 'glosario-termino';
-  boton.textContent = termino.nombre;
-  boton.addEventListener('click', function () {
-    mostrarDefinicion(termino);
-  });
-  item.appendChild(boton);
-  lista.appendChild(item);
-});
-
 // Pide el resumen del artículo a Wikipedia y lo muestra
 async function mostrarDefinicion(termino) {
   try {
