@@ -47,6 +47,17 @@ header {
   z-index: 1000;
 }
 
+/* Prueba: menú y pie ocupan todo el ancho de la pantalla */
+header,
+footer {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+body {
+  overflow-x: hidden;
+}
+
 header .dropdown-menu {
   background-color: transparent;
   border: 0;
@@ -70,7 +81,7 @@ header .dropdown-item {
   text-transform: uppercase;
   font-weight: 700;
   font-size: 1.3rem;
-  padding: 0.25rem 0.75rem;
+  padding: 0.25rem 0.9rem;
   white-space: nowrap;
 }
 
@@ -117,6 +128,33 @@ h2 {
   line-height: 1.2;
   font-weight: 700;
   color: var(--color-texto);
+}
+
+/* Encabezado de sección: marcador a mano alzada y línea hasta el borde del bloque */
+.bloque > h2:not(.visually-hidden) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bloque > h2:not(.visually-hidden)::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.8em;
+  height: 0.8em;
+  background-color: var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+  transform: rotate(-1deg);
+}
+
+.bloque > h2:not(.visually-hidden)::after {
+  content: "";
+  flex: 1 0 1.5rem;
+  height: 10px;
+  /* Línea dibujada a mano: trazo violeta de 2px que se repite a lo largo */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cpath d='M0 5 C 20 2, 40 8, 60 5 S 100 3, 120 5' fill='none' stroke='%235444AB' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 120px 10px;
 }
 
 h3 {
@@ -215,6 +253,38 @@ header .navbar-toggler {
 .marco .hero {
   padding: 0;
   position: relative;
+}
+
+/* Crédito de la imagen del hero: recuadro chico abajo a la derecha */
+.hero-credito {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: 60%;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  background-color: rgba(26, 26, 26, 0.4);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+/* Llamada a la acción: bloque amarillo con borde a mano alzada, usado una vez por página */
+.llamada-accion {
+  margin: 2rem 1.5rem 0;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+}
+
+.llamada-accion h2 {
+  color: var(--color-texto);
+}
+
+.llamada-accion p:last-child {
+  margin-bottom: 0;
 }
 
 /* Símbolo de pausa sobre el video del inicio (WCAG 2.2.2).
@@ -348,7 +418,7 @@ footer {
 
 .tarjetas {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
@@ -369,6 +439,85 @@ footer {
   }
 }
 
+/* Recuadro normal de las tarjetas: borde violeta, fondo blanco */
+.tarjetas > article.bloque,
+.ejemplos > article.bloque {
+  position: relative;
+  border: 2px solid var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+}
+
+/* Tarjetas con enlace (Circuito, Escena Argentina y Aprender): fondo violeta, capa oscura y texto blanco.
+   Para agregar una imagen, sumar después del degradado: , url("../img/tarjetas/nombre.jpg") */
+.tarjetas.tarjetas-enlace > article.bloque {
+  color: #FFFFFF;
+  background-color: var(--color-acento);
+  background-image: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.6));
+  border-color: var(--color-superficie);
+}
+
+.tarjetas.tarjetas-enlace > article.bloque:hover {
+  background-color: #3E3282;
+}
+
+/* Todo el recuadro es un enlace: el título lleva el enlace y ocupa toda la tarjeta */
+.tarjetas.tarjetas-enlace > article.bloque h3 a {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 3.5vw, 3.5rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-decoration: none;
+  /* Si la palabra no entra, se corta con guion y baja a la línea siguiente */
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.tarjetas.tarjetas-enlace > article.bloque h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tarjetas.tarjetas-enlace > article.bloque h3 a:hover,
+.tarjetas.tarjetas-enlace > article.bloque h3 a:focus-visible {
+  color: var(--color-superficie);
+  text-decoration: none;
+}
+
+/* Inicio: la tarjeta de Ejemplos que rompen con lo tradicional tiene borde amarillo */
+.ejemplos > article.bloque:last-of-type {
+  border-color: var(--color-superficie);
+}
+
+/* Inicio: sin línea horizontal en los encabezados de estas tarjetas */
+.ejemplos > article.bloque h2::after {
+  display: none;
+}
+
+/* Contacto y Créditos: algunas tarjetas no llevan borde */
+.tarjetas > article.sin-marco {
+  border: 0;
+}
+
+/* Glosario: título centrado con línea a ambos lados, sin el cuadrado */
+.glosario > h2:not(.visually-hidden) {
+  justify-content: center;
+}
+
+.glosario > h2:not(.visually-hidden)::before {
+  width: auto;
+  height: 10px;
+  flex: 1 0 1.5rem;
+  transform: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cpath d='M0 5 C 20 2, 40 8, 60 5 S 100 3, 120 5' fill='none' stroke='%235444AB' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 120px 10px;
+}
+
 .invalid-feedback {
   color: var(--color-error);
   font-weight: 700;
@@ -386,6 +535,10 @@ footer {
 .mensaje-ok {
   color: var(--color-acento);
   font-weight: 700;
+}
+
+.tarjetas.tarjetas-una {
+  grid-template-columns: 1fr;
 }
 
 .tarjetas.tarjetas-cuatro {
@@ -648,4 +801,16 @@ footer {
   header .nav-link:focus-visible::after {
     animation: none;
   }
+}
+
+/* Botones Pausar y Cerrar del visor, en la misma fila */
+.visor-controles {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.visor-controles .visor-cerrar {
+  margin: 0;
 }
