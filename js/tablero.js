@@ -19,6 +19,10 @@ const URL_GIF_WORKER = 'https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worke
 let frames = [crearFrame()];
 let frameActual = 0;
 let pintando = false;
+// Herramienta activa: 'lapiz', 'borrador' o 'relleno'
+let herramienta = 'lapiz';
+// Herramienta que estaba elegida antes de mantener apretada la tecla B (null si no está apretada)
+let herramientaAntesDeB = null;
 // Guarda el temporizador mientras se reproduce; si es null, no se está reproduciendo
 let intervalo = null;
 // Historial de trazos para deshacer. Cada trazo es la lista de celdas que cambió
@@ -28,6 +32,7 @@ let trazoActual = null;
 
 const grilla = document.getElementById('grilla');
 const colorInput = document.getElementById('color');
+const radiosHerramienta = document.querySelectorAll('input[name="herramienta"]');
 const listaFrames = document.getElementById('lista-frames');
 const botonAgregar = document.getElementById('agregar-frame');
 const botonBorrar = document.getElementById('borrar-frame');
@@ -146,7 +151,8 @@ function pintarCelda(celda) {
   const fila = Number(celda.dataset.fila);
   const col = Number(celda.dataset.col);
   const matriz = frames[frameActual];
-  const nuevo = colorInput.value;
+  // El borrador pinta con el color de fondo
+  const nuevo = herramienta === 'borrador' ? COLOR_FONDO : colorInput.value;
   const anterior = matriz[fila][col];
   if (anterior.toUpperCase() === nuevo.toUpperCase()) {
     return;
@@ -158,6 +164,50 @@ function pintarCelda(celda) {
   matriz[fila][col] = nuevo;
   dibujarCelda(celda);
 }
+
+// Relleno: cambia todas las celdas conectadas que tienen el mismo color que la celda tocada
+function rellenarArea(celda) {
+  const matriz = frames[frameActual];
+  const inicioFila = Number(celda.dataset.fila);
+  const inicioCol = Number(celda.dataset.col);
+  const colorOriginal = matriz[inicioFila][inicioCol];
+  const nuevo = colorInput.value;
+  if (colorOriginal.toUpperCase() === nuevo.toUpperCase()) {
+    return;
+  }
+  const pendientes = [[inicioFila, inicioCol]];
+  while (pendientes.length > 0) {
+    const [fila, col] = pendientes.pop();
+    if (fila < 0 || col < 0 || fila >= TAMANO || col >= TAMANO) {
+      continue;
+    }
+    if (matriz[fila][col].toUpperCase() !== colorOriginal.toUpperCase()) {
+      continue;
+    }
+    // Guarda el cambio para poder deshacerlo
+    if (trazoActual !== null) {
+      trazoActual.push({ matriz: matriz, fila: fila, col: col, anterior: matriz[fila][col] });
+    }
+    matriz[fila][col] = nuevo;
+    pendientes.push([fila + 1, col], [fila - 1, col], [fila, col + 1], [fila, col - 1]);
+  }
+  dibujarFrame();
+}
+
+// Cambia la herramienta activa y lo muestra en el cursor y en los botones
+function elegirHerramienta(nueva) {
+  herramienta = nueva;
+  grilla.dataset.herramienta = nueva;
+  radiosHerramienta.forEach(function (radio) {
+    radio.checked = radio.value === nueva;
+  });
+}
+
+radiosHerramienta.forEach(function (radio) {
+  radio.addEventListener('change', function () {
+    elegirHerramienta(radio.value);
+  });
+});
 
 // Cierra el trazo actual y lo guarda en el historial si cambió algo
 function finalizarTrazo() {
@@ -201,10 +251,15 @@ grilla.addEventListener('pointerdown', function (evento) {
   if (intervalo !== null || !evento.target.classList.contains('celda')) {
     return;
   }
-  pintando = true;
-  trazoActual = [];
   // Al empezar a dibujar, se borra el mensaje de estado
   estadoGif.textContent = '';
+  trazoActual = [];
+  // El relleno se hace con un solo toque, y no pinta mientras se arrastra
+  if (herramienta === 'relleno') {
+    rellenarArea(evento.target);
+    return;
+  }
+  pintando = true;
   pintarCelda(evento.target);
 });
 
@@ -257,7 +312,9 @@ function avanzarFrame() {
 // Arranca la reproducción. La velocidad son frames por segundo.
 function reproducir() {
   intervalo = setInterval(avanzarFrame, 1000 / Number(velocidad.value));
-  botonReproducir.textContent = 'Detener';
+  botonReproducir.classList.add('reproduciendo');
+  botonReproducir.setAttribute('aria-label', 'Detener');
+  botonReproducir.title = 'Detener';
   dibujarFrame();
 }
 
@@ -265,7 +322,9 @@ function reproducir() {
 function detener() {
   clearInterval(intervalo);
   intervalo = null;
-  botonReproducir.textContent = 'Reproducir';
+  botonReproducir.classList.remove('reproduciendo');
+  botonReproducir.setAttribute('aria-label', 'Reproducir');
+  botonReproducir.title = 'Reproducir';
   dibujarFrame();
 }
 
@@ -399,8 +458,33 @@ document.addEventListener('keydown', function (evento) {
   if ((evento.ctrlKey || evento.metaKey) && evento.key.toLowerCase() === 'z') {
     evento.preventDefault();
     deshacer();
+    return;
+  }
+  // Mantener apretada la B activa el borrador, y al soltarla vuelve al lápiz
+  if (evento.key.toLowerCase() === 'b' && !evento.repeat && !evento.ctrlKey && !evento.metaKey) {
+    if (herramientaAntesDeB === null) {
+      herramientaAntesDeB = herramienta;
+    }
+    elegirHerramienta('borrador');
   }
 });
+
+document.addEventListener('keyup', function (evento) {
+  if (evento.key.toLowerCase() === 'b' && herramientaAntesDeB !== null) {
+    elegirHerramienta('lapiz');
+    herramientaAntesDeB = null;
+  }
+});
+
+// Si la ventana pierde el foco mientras la B está apretada, también vuelve al lápiz
+window.addEventListener('blur', function () {
+  if (herramientaAntesDeB !== null) {
+    elegirHerramienta('lapiz');
+    herramientaAntesDeB = null;
+  }
+});
+
+elegirHerramienta('lapiz');
 
 crearGrilla();
 dibujarFrame();

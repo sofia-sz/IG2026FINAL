@@ -255,6 +255,301 @@ header .navbar-toggler {
   position: relative;
 }
 
+/* Paneles del tablero (Instrucciones y Referencias): en escritorio, el panel abierto crece a lo ancho
+   y el otro queda como botón contra el borde. Se anima flex-grow. */
+.paneles-tablero {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 0 1.5rem;
+}
+
+.panel {
+  flex: 1 1 0;
+  min-width: min-content;
+  display: grid;
+  grid-template-rows: auto 0fr;
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+  overflow: hidden;
+  transition: flex-grow 0.4s ease, grid-template-rows 0.4s ease;
+}
+
+.panel.abierto {
+  grid-template-rows: auto 1fr;
+}
+
+/* Ninguno abierto: los dos botones se reparten el ancho. Uno abierto: ocupa todo y el otro queda como botón */
+.paneles-tablero.hay-abierto .panel {
+  flex-grow: 0;
+}
+
+.paneles-tablero.hay-abierto .panel.abierto {
+  flex-grow: 1;
+}
+
+.panel .boton-panel {
+  position: relative;
+  width: 100%;
+  align-self: stretch;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.6rem 1.2rem;
+}
+
+/* Panel abierto: el título se alinea a la izquierda */
+.panel.abierto .boton-panel {
+  text-align: left;
+}
+
+.titulo-silabas {
+  display: none;
+}
+
+/* Botón cerrado mientras hay otro abierto (desde 768 px): más angosto, con el título en sílabas apiladas */
+@media (min-width: 768px) {
+  .paneles-tablero.hay-abierto .panel:not(.abierto) .boton-panel {
+    width: auto;
+    padding: 0.8rem 0.6rem;
+  }
+
+  .paneles-tablero.hay-abierto .panel:not(.abierto) .titulo-largo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .paneles-tablero.hay-abierto .panel:not(.abierto) .titulo-silabas {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+  }
+}
+
+.boton-panel {
+  display: block;
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  border: 0;
+  color: var(--color-acento);
+  font-family: var(--fuente-texto);
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.boton-panel:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: -6px;
+}
+
+.panel-contenido {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 1.2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.4s;
+}
+
+.panel.abierto .panel-contenido {
+  opacity: 1;
+  visibility: visible;
+  padding-bottom: 1rem;
+  transition-delay: 0.15s;
+}
+
+.panel-contenido p {
+  margin-bottom: 0.75rem;
+}
+
+.opciones-referencia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.boton-referencia {
+  padding: 0.4rem 0.9rem;
+  background-color: var(--color-fondo, #FDFCFF);
+  color: var(--color-acento);
+  border: 2px solid var(--color-acento);
+  border-radius: 0.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton-referencia:focus-visible,
+.boton-referencia:hover {
+  background-color: var(--color-acento);
+  color: #FFFFFF;
+}
+
+/* Referencia abierta, debajo de los paneles */
+.referencia {
+  margin: 0 1.5rem 1.5rem;
+  padding: 1rem 1.2rem;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+}
+
+.referencia-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.referencia-cabecera h3 {
+  margin: 0;
+}
+
+.referencia-cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.referencia-tira {
+  flex: 2 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.referencia-gif {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.referencia-tira img,
+.referencia-gif img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #E5E3EA;
+}
+
+.referencia-gif figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Celular: cada panel ocupa todo el ancho y se despliega hacia abajo */
+@media (max-width: 767.98px) {
+  .paneles-tablero {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .panel {
+    flex: none;
+    min-width: 0;
+    display: grid;
+    grid-template-rows: auto 0fr;
+    transition: grid-template-rows 0.4s ease;
+  }
+
+  .panel.abierto {
+    grid-template-rows: auto 1fr;
+  }
+
+  .panel-contenido {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 1rem;
+  }
+
+  .panel.abierto .panel-contenido {
+    padding-bottom: 1rem;
+  }
+
+  .boton-panel {
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .referencia-cuerpo {
+    flex-direction: column;
+  }
+}
+
+/* Con movimiento reducido, los paneles cambian sin animar */
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel-contenido {
+    transition: none;
+  }
+}
+
+/* Herramientas del tablero: el cursor cambia según la herramienta (lápiz, borrador o relleno) */
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.herramientas label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.grilla[data-herramienta="lapiz"] .celda {
+  /* Cursor dibujado por la estudiante (img/tablero/cursor-lapiz.png). La punta está abajo a la izquierda. */
+  cursor: url("../img/tablero/cursor-lapiz.png") 5 26, crosshair;
+}
+
+.grilla[data-herramienta="borrador"] .celda {
+  /* Cursor dibujado por la estudiante (img/tablero/cursor-goma.png). */
+  cursor: url("../img/tablero/cursor-goma.png") 11 25, cell;
+}
+
+.grilla[data-herramienta="relleno"] .celda {
+  /* Cursor dibujado por la estudiante (img/tablero/cursor-balde.png). */
+  cursor: url("../img/tablero/cursor-balde.png") 16 25, pointer;
+}
+
+/* Botón de cruz para cerrar la referencia */
+.boton-cruz {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background-color: transparent;
+  border: 2px solid var(--color-acento);
+  border-radius: 50%;
+  color: var(--color-acento);
+  cursor: pointer;
+}
+
+.boton-cruz:hover,
+.boton-cruz:focus-visible {
+  background-color: var(--color-acento);
+  color: #FFFFFF;
+}
+
 /* Crédito de la imagen del hero: recuadro chico abajo a la derecha */
 .hero-credito {
   position: absolute;
@@ -711,8 +1006,44 @@ footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2rem 1rem;
+  gap: 2rem 0.75rem;
   margin-bottom: 1rem;
+}
+
+/* Botones angostos: dos palabras, una debajo de la otra */
+.boton-angosto {
+  line-height: 1.2;
+  padding-inline: 0.6rem;
+  text-align: center;
+}
+
+/* Botones solo con ícono (deshacer, reproducir/detener) */
+.boton-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+}
+
+.boton-icono svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Reproducir muestra el triángulo; al reproducir, muestra las dos barras */
+.boton-icono .icono-pausa {
+  display: none;
+}
+
+.boton-icono.reproduciendo .icono-play {
+  display: none;
+}
+
+.boton-icono.reproduciendo .icono-pausa {
+  display: block;
 }
 
 .lista-frames {
@@ -771,6 +1102,8 @@ footer {
   gap: 0.5rem;
   flex-shrink: 0;
   white-space: nowrap;
+  /* Ocupa el espacio que sobra en la fila, así el deslizador se estira hasta el borde derecho */
+  flex: 1 1 auto;
 }
 
 .control-velocidad label {
@@ -781,6 +1114,17 @@ footer {
   position: relative;
   display: flex;
   align-items: center;
+}
+
+/* Deslizador: mínimo 6rem para que la fila entre en una línea, y se estira con el espacio que sobra */
+.control-velocidad-rango {
+  flex: 1 1 auto;
+}
+
+#velocidad {
+  flex: 1 1 auto;
+  width: 6rem;
+  min-width: 6rem;
 }
 
 .control-velocidad-rango output {

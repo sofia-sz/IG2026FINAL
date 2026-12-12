@@ -71,15 +71,56 @@
         <h1 class="titulo-pagina">TABLERO</h1>
       </div>
 
-      <p class="credito-imagen">Fotograma del cortometraje <em>Normal Burger</em>, Poti Estudio.</p>
+      <p class="bajada">¿Te gustaría animar tu propio gif?</p>
 
-      <!-- TEXTO PROVISORIO: reemplazar por el contenido final -->
-      <p class="bajada">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+      <div class="paneles-tablero">
+        <div class="panel" id="panel-instrucciones">
+          <button type="button" class="boton-panel" aria-expanded="false" aria-controls="contenido-instrucciones">
+            <span class="titulo-largo">Instrucciones</span>
+            <span class="titulo-silabas" aria-hidden="true"><span>ins</span><span>tru</span><span>cci</span><span>on</span><span>es</span></span>
+          </button>
+          <div class="panel-contenido" id="contenido-instrucciones">
+            <p>Es muy sencillo. ¡Elegí un color y empezá a dibujar!<br>
+            Manteniendo presionado el click o la pantalla hacés un trazo. <br>
+            Con ctrl+z o tocando "Deshacer" borrás el último trazo realizado. <br>
+            Podés agregar y eliminar la cantidad de frames que desees, aunque si querés ver movimiento, ¡necesitás mínimo dos! <br>
+            El papel cebolla es una herramienta útil para visualizar los dibujos anteriores (en rojo) y siguientes (en verde) y así animar con más precisión. <br>
+            Elegí la velocidad en fps (frames por segundo) a la que querés que se vea y dale a Reproducir.<br>
+            ¡Felicitaciones! Hiciste una animación. Si te gustó, podés guardar tu creación con Descargar GIF. </p>
+          </div>
+        </div>
 
-      <!-- TEXTO PROVISORIO: reemplazar por el contenido final -->
-      <section class="bloque">
-        <h2>Lorem ipsum dolor sit amet</h2>
-        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <div class="panel" id="panel-referencias">
+          <button type="button" class="boton-panel" aria-expanded="false" aria-controls="contenido-referencias">
+            <span class="titulo-largo">Referencias</span>
+            <span class="titulo-silabas" aria-hidden="true"><span>re</span><span>fe</span><span>ren</span><span>ci</span><span>as</span></span>
+          </button>
+          <div class="panel-contenido" id="contenido-referencias">
+            <!-- PROVISORIO: textos de las opciones, reemplazar por los definitivos -->
+            <p>Elegí una referencia para ver cómo se mueve.</p>
+            <div class="opciones-referencia">
+              <button type="button" class="boton-referencia" data-referencia="caminar">Persona caminando</button>
+              <button type="button" class="boton-referencia" data-referencia="pelota">Pelota que rebota</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Referencia abierta: se muestra debajo de los paneles y arriba del tablero -->
+      <section class="referencia" id="referencia" aria-labelledby="ref-titulo" hidden>
+        <div class="referencia-cabecera">
+          <h3 id="ref-titulo"></h3>
+          <button type="button" id="cerrar-referencia" class="boton-cruz" aria-label="Cerrar referencia"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="referencia-cuerpo">
+          <figure class="referencia-tira">
+            <img id="ref-tira" src="" alt="">
+          </figure>
+          <figure class="referencia-gif">
+            <img id="ref-gif" src="" alt="">
+            <figcaption id="ref-velocidad"></figcaption>
+          </figure>
+        </div>
       </section>
       <!-- PROVISORIO: textos de los botones y el título, reemplazar por los definitivos -->
       <section class="bloque tablero">
@@ -88,14 +129,20 @@
         <div class="tablero-controles">
           <label for="color">Color</label>
           <input type="color" id="color" value="#5444AB">
+          <!-- PROVISORIO: textos de las herramientas -->
+          <div class="herramientas" role="radiogroup" aria-label="Herramienta">
+            <label><input type="radio" name="herramienta" value="lapiz" checked> Lápiz</label>
+            <label><input type="radio" name="herramienta" value="borrador"> Borrador</label>
+            <label><input type="radio" name="herramienta" value="relleno"> Relleno</label>
+          </div>
           <label for="papel-cebolla">
             <input type="checkbox" id="papel-cebolla" checked>
             Papel cebolla
           </label>
-          <button type="button" id="agregar-frame" class="btn btn-primary">Agregar frame</button>
-          <button type="button" id="borrar-frame" class="btn btn-primary">Borrar frame</button>
-          <button type="button" id="deshacer" class="btn btn-primary">Deshacer</button>
-          <button type="button" id="reproducir" class="btn btn-primary">Reproducir</button>
+          <button type="button" id="agregar-frame" class="btn btn-primary boton-angosto">Agregar<br>frame</button>
+          <button type="button" id="borrar-frame" class="btn btn-primary boton-angosto">Borrar<br>frame</button>
+          <button type="button" id="deshacer" class="btn btn-primary boton-icono" aria-label="Deshacer" title="Deshacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 L4 9 L9 4 M4 9 H14 A6 6 0 0 1 14 21 H10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" id="reproducir" class="btn btn-primary boton-icono" aria-label="Reproducir" title="Reproducir"><svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></svg><svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg></button>
           <div class="control-velocidad">
             <label for="velocidad">Velocidad</label>
             <div class="control-velocidad-rango">
@@ -126,5 +173,6 @@
   <!-- Librería para generar el GIF (solo en esta página) -->
   <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
   <script src="../js/tablero.js"></script>
+  <script src="../js/referencias.js"></script>
 </body>
 </html>
