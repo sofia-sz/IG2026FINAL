@@ -81,11 +81,11 @@
           </button>
           <div class="panel-contenido" id="contenido-instrucciones">
             <p>Es muy sencillo. ¡Elegí un color y empezá a dibujar!<br>
-            Manteniendo presionado el click o la pantalla hacés un trazo. <br>
-            Con ctrl+z o tocando "Deshacer" borrás el último trazo realizado. <br>
+            Con el lápiz y manteniendo presionado el click o la pantalla hacés un trazo. Con la herramienta relleno podés colorear.<br>
+            Con ctrl+z o tocando "⟲" borrás el último trazo realizado. También podes usar el borrador o mantener presionada 'b' + mantener click. <br>
             Podés agregar y eliminar la cantidad de frames que desees, aunque si querés ver movimiento, ¡necesitás mínimo dos! <br>
             El papel cebolla es una herramienta útil para visualizar los dibujos anteriores (en rojo) y siguientes (en verde) y así animar con más precisión. <br>
-            Elegí la velocidad en fps (frames por segundo) a la que querés que se vea y dale a Reproducir.<br>
+            Elegí la velocidad en fps (frames por segundo) a la que querés que se vea y dale a "▶".<br>
             ¡Felicitaciones! Hiciste una animación. Si te gustó, podés guardar tu creación con Descargar GIF. </p>
           </div>
         </div>
@@ -97,10 +97,10 @@
           </button>
           <div class="panel-contenido" id="contenido-referencias">
             <!-- PROVISORIO: textos de las opciones, reemplazar por los definitivos -->
-            <p>Elegí una referencia para ver cómo se mueve.</p>
+            <p>Si no sabés cómo arrancar, te sugiero guiarte con una de estas referencias clásicas. Podés copiarla tal cual o usarla de base y agregarle tu impronta.</p>
             <div class="opciones-referencia">
-              <button type="button" class="boton-referencia" data-referencia="caminar">Persona caminando</button>
               <button type="button" class="boton-referencia" data-referencia="pelota">Pelota que rebota</button>
+              <button type="button" class="boton-referencia" data-referencia="caminar">Persona caminando</button>
             </div>
           </div>
         </div>
@@ -113,7 +113,8 @@
           <button type="button" id="cerrar-referencia" class="boton-cruz" aria-label="Cerrar referencia"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
         </div>
         <div class="referencia-cuerpo">
-          <figure class="referencia-tira">
+          <!-- tabindex: permite desplazar la tira con el teclado en celular -->
+          <figure class="referencia-tira" tabindex="0">
             <img id="ref-tira" src="" alt="">
           </figure>
           <figure class="referencia-gif">

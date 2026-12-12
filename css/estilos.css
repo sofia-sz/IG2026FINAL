@@ -131,13 +131,15 @@ h2 {
 }
 
 /* Encabezado de sección: marcador a mano alzada y línea hasta el borde del bloque */
-.bloque > h2:not(.visually-hidden) {
+.bloque > h2:not(.visually-hidden),
+.recurso-texto > h2:not(.visually-hidden) {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.bloque > h2:not(.visually-hidden)::before {
+.bloque > h2:not(.visually-hidden)::before,
+.recurso-texto > h2:not(.visually-hidden)::before {
   content: "";
   flex-shrink: 0;
   width: 0.8em;
@@ -147,7 +149,8 @@ h2 {
   transform: rotate(-1deg);
 }
 
-.bloque > h2:not(.visually-hidden)::after {
+.bloque > h2:not(.visually-hidden)::after,
+.recurso-texto > h2:not(.visually-hidden)::after {
   content: "";
   flex: 1 0 1.5rem;
   height: 10px;
@@ -421,7 +424,7 @@ header .navbar-toggler {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .referencia-tira {
@@ -430,8 +433,9 @@ header .navbar-toggler {
   margin: 0;
 }
 
+/* El gif tiene ancho fijo en escritorio, así la tira ocupa el resto */
 .referencia-gif {
-  flex: 1 1 0;
+  flex: 0 0 11rem;
   min-width: 0;
   margin: 0;
 }
@@ -487,6 +491,23 @@ header .navbar-toggler {
 
   .referencia-cuerpo {
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* En celular, la tira mantiene un ancho legible y se desplaza en horizontal */
+  .referencia-tira {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .referencia-tira img {
+    width: 40rem;
+    max-width: none;
+  }
+
+  .referencia-gif {
+    flex: none;
+    width: 11rem;
   }
 }
 
@@ -548,6 +569,219 @@ header .navbar-toggler {
 .boton-cruz:focus-visible {
   background-color: var(--color-acento);
   color: #FFFFFF;
+}
+
+/* Recursos: bloques alternados (texto a la izquierda / a la derecha, imagen del lado opuesto) */
+.recursos {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 1000px;
+  margin: 2.5rem auto 0;
+  padding: 0 1.5rem;
+}
+
+.recurso-bloque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  /* Las imágenes se estiran a la altura del texto, sin agrandar el bloque */
+  align-items: stretch;
+}
+
+/* Bloque a la derecha: el texto va del lado derecho y la imagen del izquierdo */
+.recurso-derecha .recurso-texto {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.recurso-derecha .recurso-imagenes {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* El título ocupa toda la fila de arriba: la línea siempre tiene el largo completo y las imágenes nunca llegan a su altura */
+.recurso-bloque > h2 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+/* Bloques contra la derecha: título alineado a la derecha y la línea a su izquierda */
+.recurso-derecha > h2 {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+/* Bloque con dos imágenes y más ancho para ellas: la columna de imágenes ocupa más espacio */
+.recurso-derecha.recurso-imagen-ancha {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+/* Las dos imágenes son más grandes y se superponen un poco: la segunda queda encima de la primera */
+.recurso-derecha.recurso-imagen-ancha .recurso-figura {
+  flex: 0 0 62%;
+}
+
+.recurso-derecha.recurso-imagen-ancha .recurso-figura + .recurso-figura {
+  margin-left: -24%;
+  position: relative;
+}
+
+/* Bloque sin imágenes: el texto ocupa todo el ancho */
+.recurso-sin-imagen {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Columna de imágenes: ocupa la altura del texto. Las imágenes tienen altura 0 como base,
+   así no agrandan el bloque y se reparten el espacio disponible. */
+/* Escritorio: las imágenes van una al lado de la otra y nunca son más altas que el bloque de texto.
+   Mantienen su proporción: si el texto es corto, se achican en proporción. */
+.recurso-imagenes {
+  display: flex;
+  /* Por defecto, las figuras se apoyan abajo */
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-height: 14rem;
+  /* Las imágenes se miden contra la altura de esta columna, que es la del texto */
+  container-type: size;
+}
+
+.recurso-figura {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Figuras que van arriba dentro de su bloque: el pie queda pegado a su imagen */
+.recurso-figura.figura-arriba {
+  align-self: flex-start;
+}
+
+.recurso-figura > a {
+  display: flex;
+  justify-content: center;
+}
+
+.recurso-figura img {
+  display: block;
+  max-width: 100%;
+  /* Alto máximo: la altura de la columna menos lo que ocupa el pie */
+  max-height: calc(100cqh - 2.2rem);
+  width: auto;
+  height: auto;
+  /* Borde amarillo: indica que la imagen es un enlace */
+  border: 2px solid var(--color-superficie);
+}
+
+.recurso-figura figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Lista de recursos: marcador a la izquierda, enlace y descripción en columnas */
+.lista-recursos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.lista-recursos li {
+  position: relative;
+  padding-left: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.lista-recursos li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.6em;
+  height: 0.6em;
+  background-color: var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+}
+
+/* Ítems con solo enlace (sin descripción): el enlace ocupa toda la fila */
+.lista-recursos li:not(:has(span)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lista-recursos a {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-acento);
+  font-weight: 700;
+}
+
+.lista-recursos span {
+  color: var(--color-texto);
+}
+
+/* En celular, el enlace va arriba y la descripción debajo */
+@media (max-width: 767.98px) {
+  .recurso-bloque {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recurso-derecha .recurso-texto,
+  .recurso-derecha .recurso-imagenes {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  /* En celular, las imágenes van una debajo de la otra, a todo el ancho y con su proporción natural */
+  .recurso-imagenes {
+    flex-direction: column;
+    min-height: 0;
+    container-type: normal;
+  }
+
+  .recurso-figura {
+    flex: none;
+    width: 100%;
+  }
+
+  /* En celular, el bloque ancho vuelve a una columna y las imágenes se apilan sin superponerse */
+  .recurso-derecha.recurso-imagen-ancha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recurso-derecha.recurso-imagen-ancha .recurso-figura {
+    flex: none;
+    width: 100%;
+  }
+
+  .recurso-derecha.recurso-imagen-ancha .recurso-figura + .recurso-figura {
+    margin-left: 0;
+  }
+
+  .recurso-figura > a {
+    flex: none;
+    align-self: stretch;
+  }
+
+  .recurso-figura img {
+    width: 100%;
+    max-height: none;
+    height: auto;
+  }
+
+  .lista-recursos li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
 }
 
 /* Crédito de la imagen del hero: recuadro chico abajo a la derecha */

@@ -3,18 +3,18 @@
 // Datos de cada referencia. Los archivos son provisorios (PROVISORIO):
 // reemplazar src por los dibujos y gifs definitivos. La velocidad es fija.
 const REFERENCIAS = {
-  caminar: {
-    titulo: 'Persona caminando',
-    tira: '../img/referencias/caminar-tira.svg',
-    gif: '../img/referencias/caminar.svg',
-    fps: 8, // PROVISORIO: velocidad fija del gif
-    descripcionTira: 'PROVISORIO: descripción de la tira de frames'
-  },
   pelota: {
     titulo: 'Pelota que rebota',
-    tira: '../img/referencias/pelota-tira.svg',
-    gif: '../img/referencias/pelota.svg',
-    fps: 8, // PROVISORIO: velocidad fija del gif
+    tira: '../img/referencias/pelota-tira.png',
+    gif: '../img/referencias/pelota.gif',
+    fps: 12, // Velocidad del gif: 80 ms por frame (≈12 fps)
+    descripcionTira: 'PROVISORIO: descripción de la tira de frames'
+  },
+  caminar: {
+    titulo: 'Persona caminando',
+    tira: '../img/referencias/caminar-tira.png',
+    gif: '../img/referencias/caminar.gif',
+    fps: 6, // PROVISORIO: velocidad fija del gif
     descripcionTira: 'PROVISORIO: descripción de la tira de frames'
   }
 };
