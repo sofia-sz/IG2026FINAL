@@ -424,6 +424,7 @@ header .navbar-toggler {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  /* Centra la tira y el gif en vertical, uno en relación al otro */
   align-items: center;
 }
 
@@ -1391,4 +1392,119 @@ footer {
 
 .visor-controles .visor-cerrar {
   margin: 0;
+}
+/* Festivales: el primero (el de mayor alcance) ocupa todo el ancho; el resto va en dos columnas */
+.festivales {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.festival {
+  position: relative;
+  padding: 1rem;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+}
+
+.festival-destacado {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.festival-imagen {
+  margin: 0;
+}
+
+.imagen-pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  background-color: #F2F1F5;
+  color: var(--color-texto-secundario);
+  border: 2px dashed var(--color-acento);
+}
+
+.festival-texto h3 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  color: var(--color-acento);
+}
+
+.festival-provincia {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: var(--color-texto-secundario);
+}
+
+@media (max-width: 767.98px) {
+  .festivales,
+  .festival-destacado {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Artículo con imágenes flotantes: el texto se acomoda alrededor de cada figura.
+   En celular, las figuras van una debajo de la otra. */
+.articulo {
+  display: flow-root;
+}
+
+.figura-flotante {
+  float: right;
+  width: 40%;
+  max-width: 24rem;
+  margin: 0.25rem 0 1rem 1.5rem;
+  text-align: center;
+}
+
+.figura-flotante.figura-izquierda {
+  float: left;
+  margin: 0.25rem 1.5rem 1rem 0;
+}
+
+.figura-flotante img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--color-superficie);
+}
+
+.figura-flotante figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--color-texto-secundario);
+}
+
+@media (max-width: 767.98px) {
+  .figura-flotante,
+  .figura-flotante.figura-izquierda {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 1.5rem 0;
+  }
+}
+
+/* Recuadro violeta: párrafo enmarcado con borde a mano alzada, con enlace en violeta */
+.recuadro-violeta {
+  /* Se ajusta al ancho del texto, sin pasar por debajo de la imagen flotante */
+  width: fit-content;
+  max-width: 100%;
+  margin: 2rem 0 0;
+  padding: 1rem 1.5rem;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+}
+
+.recuadro-violeta a {
+  color: var(--color-acento);
+  font-weight: 700;
 }
