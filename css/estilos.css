@@ -606,10 +606,16 @@ header .navbar-toggler {
   grid-row: 1;
 }
 
-/* Bloques contra la derecha: título alineado a la derecha y la línea a su izquierda */
-.recurso-derecha > h2 {
-  flex-direction: row-reverse;
+/* Títulos alineados a la derecha: la línea queda a la izquierda, y el cuadrado queda a la izquierda del texto */
+.recurso-derecha > h2,
+.titulo-derecha {
+  flex-direction: row;
   text-align: right;
+}
+
+.recurso-derecha > h2::after,
+.titulo-derecha::after {
+  order: -1;
 }
 
 /* Bloque con dos imágenes y más ancho para ellas: la columna de imágenes ocupa más espacio */
