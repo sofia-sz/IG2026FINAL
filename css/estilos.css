@@ -1514,3 +1514,81 @@ footer {
   color: var(--color-acento);
   font-weight: 700;
 }
+
+/* Estudios y artistas: tarjetas con el nombre grande y, debajo, la imagen con su pie */
+.estudios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.estudio {
+  padding: 1rem;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+}
+
+.estudio h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.estudio h3 a {
+  color: var(--color-acento);
+  text-decoration: none;
+}
+
+.estudio h3 a:hover,
+.estudio h3 a:focus-visible {
+  text-decoration: underline;
+}
+
+.estudio figure {
+  margin: 0;
+}
+
+.estudio figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--color-texto-secundario);
+}
+
+@media (max-width: 767.98px) {
+  .estudios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Artistas (handles de Instagram): nombre más chico para que no se corte */
+.estudio-artista h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  text-transform: none;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+/* Imagen real dentro de una tarjeta de estudio: ocupa el ancho de la tarjeta, con borde amarillo */
+.estudio img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--color-superficie);
+}
+
+.estudio-descripcion {
+  margin: 1rem 0 0;
+  color: var(--color-texto);
+}
+
+.pie-imagen {
+  font-size: 0.875rem;
+  color: var(--color-texto-secundario);
+}
