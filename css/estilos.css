@@ -1583,12 +1583,189 @@ footer {
   border: 2px solid var(--color-superficie);
 }
 
-.estudio-descripcion {
-  margin: 1rem 0 0;
-  color: var(--color-texto);
+/* ===== Festivales: mapa por regiones y listado ===== */
+
+/* Imagen del festival dentro de su espacio, sin desbordar */
+.festival-imagen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--color-superficie);
 }
 
-.pie-imagen {
-  font-size: 0.875rem;
+/* Título del festival como link, en violeta */
+.festival-texto h3 a {
+  color: var(--color-acento);
+  text-decoration: none;
+}
+
+.festival-texto h3 a:hover,
+.festival-texto h3 a:focus-visible {
+  text-decoration: underline;
+}
+
+.intro-mapa {
+  font-size: 1.125rem;
+  margin-bottom: 1.5rem;
+}
+
+.mapa-visual {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 805 / 1767;
+  margin: 0 auto 2.5rem;
+  overflow: hidden;
+}
+
+/* Base amarilla con todo el mapa. La máscara toma la forma de la imagen y deja libres las divisiones */
+.mapa-base,
+.mapa-region {
+  position: absolute;
+  left: -22.4845%;
+  top: -4.1312%;
+  width: 134.1615%;
+  height: 108.6629%;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.mapa-base {
+  background-color: var(--color-superficie);
+  -webkit-mask-image: url("../img/festivales/mapa/argentina-silueta.png");
+  mask-image: url("../img/festivales/mapa/argentina-silueta.png");
+  pointer-events: none;
+}
+
+/* Cada región es un botón con la forma de su imagen: transparente hasta que se la elige, violeta al pasar el cursor o con foco */
+.mapa-region {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.mapa-region[data-region="patagonia"] {
+  -webkit-mask-image: url("../img/festivales/mapa/patagonia.png");
+  mask-image: url("../img/festivales/mapa/patagonia.png");
+}
+
+.mapa-region[data-region="cuyo"] {
+  -webkit-mask-image: url("../img/festivales/mapa/cuyo.png");
+  mask-image: url("../img/festivales/mapa/cuyo.png");
+}
+
+.mapa-region[data-region="pampeana"] {
+  -webkit-mask-image: url("../img/festivales/mapa/pampeana.png");
+  mask-image: url("../img/festivales/mapa/pampeana.png");
+}
+
+.mapa-region[data-region="noa"] {
+  -webkit-mask-image: url("../img/festivales/mapa/noroeste.png");
+  mask-image: url("../img/festivales/mapa/noroeste.png");
+}
+
+.mapa-region[data-region="nea"] {
+  -webkit-mask-image: url("../img/festivales/mapa/nordeste.png");
+  mask-image: url("../img/festivales/mapa/nordeste.png");
+}
+
+.mapa-region:hover,
+.mapa-region:focus-visible {
+  background-color: var(--color-acento);
+}
+
+.mapa-region:focus-visible {
+  outline: none;
+}
+
+/* Nombres de las regiones sobre el mapa */
+.mapa-etiqueta {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--fuente-titulos);
+  font-size: 22px;
+  color: var(--color-acento);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.mapa-region:hover .mapa-etiqueta,
+.mapa-region:focus-visible .mapa-etiqueta {
+  color: #FFFFFF;
+}
+
+
+.botones-region {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+#vista-lista {
+  margin-top: 1rem;
+}
+
+#vista-lista[hidden] {
+  display: none;
+}
+
+#titulo-region {
+  margin-top: 1.5rem;
+  outline: none;
+}
+
+.provincia-titulo {
+  font-size: 1.5rem;
+  margin: 2rem 0 1rem;
+}
+
+.cta-festival {
+  margin: 2.5rem 0 0;
+  font-size: 1.125rem;
+}
+
+.cta-festival a {
+  color: var(--color-acento);
+  font-weight: 700;
+}
+
+.mensaje-vacio {
+  font-style: italic;
   color: var(--color-texto-secundario);
+}
+
+/* Comunidades: dos bloques uno al lado del otro */
+.comunidades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.comunidad {
+  padding: 1rem;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-acento);
+  border-radius: 255px 18px 225px 15px / 18px 225px 15px 255px;
+  margin: 0;
+}
+
+.comunidad-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--color-superficie);
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 767px) {
+  .comunidades {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

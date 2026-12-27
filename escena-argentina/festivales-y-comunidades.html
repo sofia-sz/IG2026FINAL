@@ -62,7 +62,7 @@
       <!-- Marco violeta: menú, imagen y título de la página -->
       <div class="marco">
         <div class="hero">
-          <!-- PROVISORIO: cambiar src por ../img/hero-cronologia.jpg cuando esté lista -->
+          <!-- PROVISORIO: revisar el hero de esta página -->
           <img class="hero-imagen" src="../img/hero-festivales.png" alt="">
           <!-- Crédito de la imagen -->
           <p class="hero-credito">Por Poti Estudio</p>
@@ -73,110 +73,128 @@
 
       <p class="bajada">Un recorrido por los festivales de animación que existen en Argentina y otros espacios para generar comunidad.</p>
 
-      <!-- Festivales: orden de mayor a menor alcance. El primero ocupa todo el ancho.
-           PROVISORIO: las imágenes son recuadros hasta tener las propias; el texto es provisorio. -->
-      <section class="bloque">
-        <h2>Festivales argentinos</h2>
+      <!-- Mapa de festivales por región. Regiones trazadas a partir de un mapa de regiones de Argentina, con trazo a mano. PROVISORIO: reemplazar por un mapa propio. -->
+      <section class="bloque mapa-festivales">
+        <h2>Festivales por región</h2>
+        <p class="intro-mapa">Elegí una región de Argentina y enterate qué festivales de animación hay.</p>
 
-        <div class="festivales">
-          <article class="festival festival-destacado">
+        <div id="vista-mapa">
+<!-- Mapa de festivales por región: base amarilla, un botón por región con su forma, y una capa de divisiones engrosadas encima. Imágenes en img/festivales/mapa/. -->
+        <div class="mapa-visual">
+          <svg class="recortes-mapa" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+          <clipPath id="recorte-patagonia" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M0.4759,0.9474 L0.4759,0.9495 L0.4815,0.9516 L0.4870,0.9510 L0.4907,0.9490 L0.4898,0.9453 L0.4815,0.9453 Z M0.3537,0.8979 L0.3519,0.9016 L0.3537,0.9323 L0.3556,0.9391 L0.3611,0.9422 L0.3620,0.9521 L0.3593,0.9563 L0.3981,0.9552 L0.4120,0.9578 L0.4269,0.9578 L0.4481,0.9536 L0.4528,0.9505 L0.4528,0.9464 L0.4509,0.9453 L0.4315,0.9443 L0.4074,0.9375 L0.3944,0.9318 L0.3657,0.9141 L0.3583,0.9120 L0.3593,0.9104 L0.3620,0.9104 L0.3648,0.9068 L0.3639,0.9021 L0.3602,0.8995 Z M0.1963,0.4411 L0.1963,0.4432 L0.1806,0.4536 L0.1722,0.4635 L0.1731,0.4807 L0.1852,0.4964 L0.1889,0.4979 L0.1898,0.5078 L0.1944,0.5099 L0.1944,0.5120 L0.1731,0.5234 L0.1731,0.5255 L0.1778,0.5297 L0.1778,0.5370 L0.1704,0.5453 L0.1750,0.5536 L0.1713,0.5563 L0.1694,0.5609 L0.1713,0.5828 L0.1685,0.5880 L0.1704,0.6057 L0.1676,0.6224 L0.1769,0.6250 L0.1731,0.6302 L0.1731,0.6339 L0.1778,0.6406 L0.1861,0.6458 L0.1833,0.6500 L0.1926,0.6547 L0.1926,0.6677 L0.1963,0.6734 L0.2009,0.6750 L0.2157,0.6766 L0.2194,0.6786 L0.2167,0.6813 L0.2028,0.6839 L0.1935,0.6875 L0.1935,0.6922 L0.2046,0.6937 L0.2139,0.6979 L0.2130,0.7010 L0.2074,0.7042 L0.2046,0.7078 L0.2093,0.7151 L0.2065,0.7292 L0.2120,0.7318 L0.2065,0.7422 L0.2065,0.7474 L0.2102,0.7510 L0.2074,0.7552 L0.1963,0.7630 L0.1954,0.7688 L0.1972,0.7771 L0.2046,0.7870 L0.2046,0.7896 L0.1991,0.7917 L0.1991,0.7984 L0.2093,0.8068 L0.2037,0.8089 L0.1981,0.8063 L0.1898,0.8063 L0.1796,0.8130 L0.1796,0.8427 L0.1852,0.8516 L0.1954,0.8583 L0.2028,0.8568 L0.2111,0.8526 L0.2194,0.8526 L0.2231,0.8547 L0.2222,0.8599 L0.2259,0.8776 L0.2389,0.8849 L0.2509,0.8891 L0.2824,0.8870 L0.2907,0.8839 L0.3009,0.8833 L0.3120,0.8870 L0.3315,0.8839 L0.3407,0.8854 L0.3500,0.8896 L0.3519,0.8865 L0.3491,0.8823 L0.3380,0.8729 L0.3315,0.8714 L0.3324,0.8682 L0.3250,0.8594 L0.3259,0.8411 L0.3296,0.8370 L0.3417,0.8297 L0.3417,0.8255 L0.3528,0.8245 L0.3648,0.8182 L0.3648,0.8063 L0.3685,0.7974 L0.3778,0.7891 L0.4167,0.7682 L0.4204,0.7651 L0.4157,0.7604 L0.4157,0.7573 L0.4241,0.7536 L0.4222,0.7464 L0.4185,0.7422 L0.4083,0.7396 L0.3870,0.7380 L0.3731,0.7328 L0.3593,0.7255 L0.3556,0.7177 L0.3602,0.7016 L0.3639,0.6969 L0.3704,0.6932 L0.3815,0.6927 L0.3944,0.6849 L0.4037,0.6844 L0.4111,0.6854 L0.4194,0.6839 L0.4167,0.6745 L0.4231,0.6703 L0.4306,0.6682 L0.4306,0.6625 L0.4269,0.6599 L0.4269,0.6583 L0.4296,0.6573 L0.4269,0.6438 L0.4306,0.6411 L0.4306,0.6365 L0.4407,0.6292 L0.4565,0.6250 L0.4546,0.6203 L0.4361,0.6198 L0.4333,0.6188 L0.4343,0.6167 L0.4407,0.6141 L0.4509,0.6135 L0.4593,0.6161 L0.4639,0.6224 L0.4759,0.6229 L0.4796,0.6214 L0.4824,0.6125 L0.4870,0.6083 L0.4870,0.6068 L0.4778,0.6005 L0.4731,0.6005 L0.4620,0.6073 L0.4537,0.6094 L0.4324,0.6000 L0.4324,0.5875 L0.4269,0.5766 L0.4287,0.5672 L0.4306,0.5661 L0.4417,0.5667 L0.4750,0.5724 L0.4944,0.5724 L0.5074,0.5698 L0.4898,0.5573 L0.4889,0.5307 L0.4852,0.5214 L0.4704,0.5188 L0.4463,0.5109 L0.4278,0.5115 L0.4185,0.5089 L0.3630,0.5073 L0.3454,0.5000 L0.3278,0.4969 L0.3185,0.4932 L0.3139,0.4885 L0.3130,0.4833 L0.3074,0.4802 L0.2972,0.4797 L0.2926,0.4766 L0.2880,0.4755 L0.2630,0.4750 L0.2574,0.4708 L0.2528,0.4698 L0.2352,0.4708 L0.2074,0.4479 Z"></path></clipPath>
+          <clipPath id="recorte-cuyo" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M0.2204,0.2094 L0.2176,0.2135 L0.2046,0.2193 L0.1898,0.2542 L0.1898,0.2729 L0.1944,0.2760 L0.1944,0.2792 L0.1815,0.2833 L0.1833,0.2984 L0.1741,0.3042 L0.1704,0.3089 L0.1741,0.3182 L0.1870,0.3281 L0.1852,0.3375 L0.1954,0.3443 L0.1981,0.3568 L0.2046,0.3641 L0.2093,0.3667 L0.2102,0.3849 L0.2000,0.3958 L0.1991,0.4115 L0.1954,0.4130 L0.1926,0.4167 L0.1926,0.4276 L0.1954,0.4380 L0.1981,0.4422 L0.2083,0.4479 L0.2352,0.4703 L0.2528,0.4693 L0.2685,0.4760 L0.2694,0.4750 L0.2880,0.4750 L0.2935,0.4771 L0.2898,0.4750 L0.2861,0.4688 L0.2861,0.4464 L0.2833,0.4437 L0.2815,0.4365 L0.2833,0.4333 L0.3148,0.4313 L0.4074,0.4318 L0.4056,0.3891 L0.4074,0.3865 L0.4083,0.3557 L0.4037,0.3557 L0.4028,0.3542 L0.4139,0.3443 L0.4167,0.3365 L0.4139,0.3292 L0.4028,0.3297 L0.3944,0.3219 L0.3750,0.3182 L0.3750,0.3078 L0.3796,0.2995 L0.3759,0.2807 L0.3824,0.2750 L0.3861,0.2656 L0.3787,0.2635 L0.3731,0.2599 L0.3713,0.2495 L0.3667,0.2453 L0.3509,0.2375 L0.3407,0.2344 L0.3306,0.2208 L0.3176,0.2198 L0.2926,0.2234 L0.2833,0.2234 L0.2676,0.2193 L0.2537,0.2188 L0.2491,0.2161 L0.2472,0.2115 L0.2444,0.2099 Z"></path></clipPath>
+          <clipPath id="recorte-pampeana" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M0.6704,0.2094 L0.5463,0.2089 L0.5389,0.2505 L0.5361,0.2568 L0.5361,0.2719 L0.5324,0.2750 L0.5204,0.2724 L0.5120,0.2724 L0.5074,0.2698 L0.5074,0.2656 L0.5102,0.2630 L0.5028,0.2578 L0.4741,0.2562 L0.4463,0.2505 L0.4194,0.2505 L0.4185,0.2521 L0.4120,0.2531 L0.4111,0.2552 L0.4157,0.2583 L0.4148,0.2630 L0.4056,0.2667 L0.3861,0.2687 L0.3833,0.2750 L0.3769,0.2807 L0.3806,0.2995 L0.3759,0.3078 L0.3759,0.3182 L0.3944,0.3214 L0.4028,0.3292 L0.4139,0.3286 L0.4176,0.3365 L0.4148,0.3443 L0.4037,0.3552 L0.4093,0.3557 L0.4083,0.3859 L0.4065,0.3891 L0.4083,0.4318 L0.3963,0.4328 L0.3148,0.4318 L0.2907,0.4328 L0.2824,0.4344 L0.2870,0.4484 L0.2880,0.4714 L0.2972,0.4792 L0.3046,0.4792 L0.3120,0.4818 L0.3167,0.4917 L0.3278,0.4964 L0.3454,0.4995 L0.3657,0.5073 L0.3843,0.5068 L0.3944,0.5083 L0.4185,0.5083 L0.4278,0.5109 L0.4463,0.5104 L0.4704,0.5182 L0.4852,0.5208 L0.4898,0.5307 L0.4907,0.5573 L0.5074,0.5693 L0.5269,0.5620 L0.5278,0.5516 L0.5380,0.5307 L0.5370,0.5240 L0.5324,0.5177 L0.5352,0.5135 L0.5491,0.5151 L0.5935,0.5146 L0.6120,0.5109 L0.6241,0.5109 L0.6519,0.5073 L0.6769,0.5021 L0.7056,0.4938 L0.7157,0.4875 L0.7259,0.4755 L0.7509,0.4594 L0.7593,0.4484 L0.7565,0.4474 L0.7565,0.4422 L0.7537,0.4375 L0.7389,0.4349 L0.7269,0.4281 L0.7324,0.4193 L0.7306,0.4057 L0.7250,0.4042 L0.7148,0.3958 L0.6907,0.3828 L0.6898,0.3745 L0.6843,0.3703 L0.6917,0.3526 L0.7037,0.3448 L0.7037,0.3167 L0.7083,0.3141 L0.7074,0.3089 L0.7093,0.3052 L0.7222,0.3005 L0.7185,0.2948 L0.7231,0.2922 L0.7231,0.2901 L0.7074,0.2755 L0.6991,0.2703 L0.6935,0.2687 L0.6769,0.2682 L0.6528,0.2708 L0.6426,0.2745 L0.6389,0.2708 L0.6389,0.2521 L0.6444,0.2484 L0.6491,0.2406 L0.6546,0.2380 L0.6667,0.2266 L0.6657,0.2141 Z"></path></clipPath>
+          <clipPath id="recorte-noa" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M0.3361,0.0385 L0.3333,0.0406 L0.3333,0.0432 L0.3296,0.0453 L0.2991,0.0557 L0.2898,0.0651 L0.2898,0.0672 L0.2954,0.0719 L0.2954,0.0745 L0.2852,0.0974 L0.2769,0.1016 L0.2546,0.1073 L0.2398,0.1146 L0.2380,0.1229 L0.2417,0.1250 L0.2444,0.1297 L0.2380,0.1354 L0.2315,0.1385 L0.2315,0.1406 L0.2407,0.1479 L0.2472,0.1578 L0.2463,0.1625 L0.2398,0.1677 L0.2398,0.1734 L0.2472,0.1818 L0.2472,0.1854 L0.2426,0.1885 L0.2306,0.1906 L0.2250,0.1938 L0.2213,0.2089 L0.2444,0.2094 L0.2472,0.2104 L0.2481,0.2141 L0.2537,0.2182 L0.2676,0.2188 L0.2833,0.2229 L0.2926,0.2229 L0.3176,0.2193 L0.3296,0.2198 L0.3417,0.2344 L0.3509,0.2370 L0.3676,0.2453 L0.3722,0.2495 L0.3731,0.2589 L0.3787,0.2630 L0.3870,0.2656 L0.3870,0.2682 L0.4056,0.2661 L0.4139,0.2630 L0.4148,0.2583 L0.4102,0.2552 L0.4139,0.2521 L0.4269,0.2500 L0.4463,0.2500 L0.4741,0.2557 L0.5028,0.2573 L0.5111,0.2630 L0.5083,0.2656 L0.5083,0.2698 L0.5120,0.2719 L0.5204,0.2719 L0.5324,0.2745 L0.5352,0.2719 L0.5370,0.2443 L0.5454,0.2151 L0.5472,0.1703 L0.5435,0.1443 L0.5380,0.1432 L0.4852,0.1437 L0.4685,0.1427 L0.4981,0.1229 L0.5120,0.1109 L0.5204,0.1005 L0.5213,0.0536 L0.5111,0.0479 L0.4898,0.0406 L0.4741,0.0406 L0.4704,0.0422 L0.4472,0.0411 L0.4407,0.0422 L0.4352,0.0453 L0.4333,0.0495 L0.4213,0.0583 L0.4102,0.0495 L0.3991,0.0448 L0.3556,0.0432 Z"></path></clipPath>
+          <clipPath id="recorte-nea" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M0.5222,0.0542 L0.5213,0.1005 L0.5130,0.1109 L0.4991,0.1229 L0.4694,0.1427 L0.5380,0.1427 L0.5444,0.1443 L0.5481,0.1703 L0.5463,0.2083 L0.5907,0.2078 L0.6713,0.2094 L0.6667,0.2141 L0.6676,0.2266 L0.6556,0.2380 L0.6500,0.2406 L0.6454,0.2484 L0.6398,0.2521 L0.6398,0.2708 L0.6426,0.2740 L0.6528,0.2703 L0.6769,0.2677 L0.6935,0.2682 L0.7000,0.2703 L0.7083,0.2755 L0.7148,0.2818 L0.7148,0.2849 L0.7167,0.2792 L0.7315,0.2651 L0.7463,0.2542 L0.7769,0.2375 L0.7778,0.2333 L0.7852,0.2286 L0.7963,0.2260 L0.8019,0.2208 L0.8093,0.2203 L0.8148,0.2172 L0.8157,0.2135 L0.8213,0.2099 L0.8398,0.2062 L0.8417,0.2036 L0.8537,0.1964 L0.8731,0.1948 L0.8852,0.1906 L0.8889,0.1880 L0.8981,0.1870 L0.9037,0.1823 L0.9046,0.1734 L0.9120,0.1651 L0.9019,0.1505 L0.8917,0.1443 L0.8796,0.1448 L0.8713,0.1521 L0.8676,0.1609 L0.8574,0.1703 L0.8389,0.1797 L0.8231,0.1812 L0.8185,0.1870 L0.8111,0.1901 L0.8019,0.1896 L0.7917,0.1906 L0.7870,0.1927 L0.7648,0.1932 L0.7352,0.1891 L0.7167,0.1839 L0.6935,0.1839 L0.6917,0.1828 L0.6917,0.1792 L0.7074,0.1677 L0.7074,0.1562 L0.7167,0.1536 L0.7204,0.1510 L0.7204,0.1464 L0.7324,0.1422 L0.7333,0.1359 L0.7306,0.1313 L0.7185,0.1250 L0.6861,0.1182 L0.6269,0.0958 L0.6176,0.0932 L0.5981,0.0917 L0.5870,0.0885 L0.5528,0.0734 Z"></path></clipPath>
+            </defs>
+          </svg>
+          <div class="mapa-base" aria-hidden="true"></div>
+          <button type="button" class="mapa-region" data-region="patagonia" style="clip-path: url(#recorte-patagonia);" aria-label="Patagonia: ver festivales"><span class="mapa-etiqueta" style="left: 30.09%; top: 59.55%;">Patagonia</span></button>
+          <button type="button" class="mapa-region" data-region="cuyo" style="clip-path: url(#recorte-cuyo);" aria-label="Cuyo: ver festivales"><span class="mapa-etiqueta" style="left: 30.83%; top: 36.86%;">Cuyo</span></button>
+          <button type="button" class="mapa-region" data-region="pampeana" style="clip-path: url(#recorte-pampeana);" aria-label="Región Pampeana: ver festivales"><span class="mapa-etiqueta" style="left: 56.11%; top: 42.89%;">Pampeana</span></button>
+          <button type="button" class="mapa-region" data-region="noa" style="clip-path: url(#recorte-noa);" aria-label="Noroeste (NOA): ver festivales"><span class="mapa-etiqueta" style="left: 36.20%; top: 15.98%;">NOA</span></button>
+          <button type="button" class="mapa-region" data-region="nea" style="clip-path: url(#recorte-nea);" aria-label="Noreste (NEA): ver festivales"><span class="mapa-etiqueta" style="left: 62.59%; top: 15.10%;">NEA</span></button>
+        </div>
+        </div>
+
+        <div id="vista-lista" hidden>
+          <button type="button" class="boton-referencia" id="volver-mapa">&larr; Volver al mapa</button>
+          <h3 id="titulo-region" tabindex="-1"></h3>
+          <div id="lista-festivales"></div>
+        </div>
+
+        <p class="cta-festival">¿Querés agregar al mapa un festival que no aparece? <a href="../contacto.html">¡Enviános la información por acá!</a></p>
+
+        <!-- Datos de cada festival. El script los ordena por seguidores (data-seguidores) y los agrupa por provincia. Los seguidores no se muestran. -->
+        <div id="festivales-datos" hidden>
+          <article class="festival festival-destacado" data-region="pampeana" data-provincia="Buenos Aires" data-seguidores="62000">
             <div class="festival-imagen">
-              <div class="imagen-pendiente" role="img" aria-label="Imagen pendiente de BitBang">Imagen pendiente</div>
+              <img src="../img/festivales/bitbang.png" width="1200" height="800" loading="lazy" alt="Póster para la edición BITBANG 2026">
             </div>
             <div class="festival-texto">
-              <h3>BitBang</h3>
-              <p class="festival-provincia">Buenos Aires</p>
-              <p>PROVISORIO: texto descriptivo.</p>
-              <a href="https://bitbangclub.com/es/" target="_blank" rel="noopener">Sitio del festival</a>
+              <h3><a href="https://bitbangclub.com/es/" target="_blank" rel="noopener">BitBang</a></h3>
+              <p>Festival Internacional de Animación que se realiza desde 2015. Plataforma que difunde y promueve propuestas autorales y experimentales para un público joven y adulto. Anunciado como Festival Preclasificador para los <strong>OSCARS</strong> desde 2024.</p>
             </div>
           </article>
 
-          <article class="festival">
+          <article class="festival" data-region="pampeana" data-provincia="Buenos Aires" data-seguidores="15600">
             <div class="festival-imagen">
-              <div class="imagen-pendiente" role="img" aria-label="Imagen pendiente de Festival Cartón">Imagen pendiente</div>
+              <img src="../img/festivales/carton.jpg" width="1200" height="800" loading="lazy" alt="Logo del festival Cartón">
             </div>
             <div class="festival-texto">
-              <h3>Festival Cartón</h3>
-              <p class="festival-provincia">Buenos Aires</p>
-              <p>PROVISORIO: texto descriptivo.</p>
-              <a href="https://animacioncarton.com/" target="_blank" rel="noopener">Sitio del festival</a>
+              <h3><a href="https://animacioncarton.com/" target="_blank" rel="noopener">Festival Cartón</a></h3>
+              <p>Impulsado por el programa radial Va… de Retro y por el área audiovisual de FM La Tribu, el Festival Cartón nació en 2011 con el padrinazgo del gran humorista gráfico CALOI. Tiene como propósito reunir a animadores, directores, productores, dibujantes, historietistas y a toda la comunidad.</p>
             </div>
           </article>
 
-          <article class="festival">
+          <article class="festival" data-region="pampeana" data-provincia="Buenos Aires" data-seguidores="12700">
             <div class="festival-imagen">
-              <div class="imagen-pendiente" role="img" aria-label="Imagen pendiente de Anima Latina">Imagen pendiente</div>
+              <img src="../img/festivales/animalatina.jpg" width="1200" height="800" loading="lazy" alt="Logo de Anima Latina 2026">
             </div>
             <div class="festival-texto">
-              <h3>Anima Latina</h3>
-              <p class="festival-provincia">Buenos Aires</p>
-              <p>PROVISORIO: texto descriptivo.</p>
-              <a href="https://www.animalatina.com.ar/" target="_blank" rel="noopener">Sitio del festival</a>
+              <h3><a href="https://www.animalatina.com.ar/" target="_blank" rel="noopener">Anima Latina</a></h3>
+              <p>Festival de cine de animación latinoamericano que cuenta con secciones competitivas, concursos, proyecciones especiales, conferencias, talleres, presentaciones de películas, series, publicaciones, actividades para la industria, y más. Se consolida como un ámbito que propicia el encuentro entre los miembros de la industria y también aúna la reflexión y el debate, entre la industria y la academia.</p>
             </div>
           </article>
 
-          <article class="festival">
+          <article class="festival" data-region="pampeana" data-provincia="Córdoba" data-seguidores="9241">
             <div class="festival-imagen">
-              <div class="imagen-pendiente" role="img" aria-label="Imagen pendiente de Anima Festival">Imagen pendiente</div>
+              <img src="../img/festivales/animacordoba.png" width="1200" height="800" loading="lazy" alt="Póster para la edición ANIMA Córdoba 2026">
             </div>
             <div class="festival-texto">
-              <h3>Anima Festival</h3>
-              <p class="festival-provincia">Córdoba</p>
-              <p>PROVISORIO: texto descriptivo.</p>
-              <a href="https://www.animafestival.com.ar/current/" target="_blank" rel="noopener">Sitio del festival</a>
+              <h3><a href="https://www.animafestival.com.ar/current/" target="_blank" rel="noopener">Anima Festival</a></h3>
+              <p>Evento de carácter académico y cultural, de alcance internacional, dedicado específicamente al arte y la técnica de la animación. Se originó en 2001 y su principal objetivo es reunir a individuos creativos dedicados al arte y al oficio de la animación en un punto de encuentro.</p>
             </div>
           </article>
 
-          <article class="festival">
+          <article class="festival" data-region="noa" data-provincia="Tucumán" data-seguidores="5551">
             <div class="festival-imagen">
-              <div class="imagen-pendiente" role="img" aria-label="Imagen pendiente de Plum Fest">Imagen pendiente</div>
+              <img src="../img/festivales/plum.jpg" width="1200" height="800" loading="lazy" alt="Logo del festival Plum">
             </div>
             <div class="festival-texto">
-              <h3>Plum Fest</h3>
-              <p class="festival-provincia">Tucumán</p>
-              <p>PROVISORIO: texto descriptivo.</p>
-              <!-- PENDIENTE: no está en las referencias de investigación; falta el enlace -->
-              <a href="https://plumanimationfest.com/" target="_blank" rel="noopener">Sitio del festival</a>
+              <h3><a href="https://plumanimationfest.com/" target="_blank" rel="noopener">Plum Fest</a></h3>
+              <p>Festival sin fines de lucro, organizado por Tincazo Cine junto a Ruta del Tejido Cooperativa y un grupo de jóvenes trabajadores del sector audiovisual de Tucumán. Desde 2023 promueve la animación como forma artística, cultural y política en el NOA.</p>
             </div>
           </article>
 
-          <article class="festival">
+          <article class="festival" data-region="nea" data-provincia="Misiones" data-seguidores="2930">
             <div class="festival-imagen">
-              <div class="imagen-pendiente" role="img" aria-label="Imagen pendiente de Multiversos">Imagen pendiente</div>
+              <img src="../img/festivales/multiversos.png" width="1200" height="800" loading="lazy" alt="Póster para la edición Multiversos 2026">
             </div>
             <div class="festival-texto">
-              <h3>Multiversos</h3>
-              <p class="festival-provincia">Misiones</p>
-              <p>PROVISORIO: texto descriptivo.</p>
-              <a href="https://multiversosfestival2026.netlify.app/#inicio" target="_blank" rel="noopener">Sitio del festival</a>
+              <h3><a href="https://multiversosfestival2026.netlify.app/#inicio" target="_blank" rel="noopener">Multiversos</a></h3>
+              <p>Festival cultural nacido en Misiones que conecta artistas, profesionales y público en torno a la animación, los videojuegos, la experimentación audiovisual y las nuevas tecnologías. Impulsado por Laboratorio Azul, promueve la formación, la producción creativa y las redes de colaboración en el nordeste argentino y la región fronteriza con Paraguay y Brasil.</p>
             </div>
           </article>
 
-          <article class="festival">
+          <article class="festival" data-region="patagonia" data-provincia="Chubut" data-seguidores="533">
             <div class="festival-imagen">
-              <div class="imagen-pendiente" role="img" aria-label="Imagen pendiente de AnimaTre">Imagen pendiente</div>
+              <img src="../img/festivales/animatre.png" width="1200" height="800" loading="lazy" alt="Póster para la 14eava edición de Animatre">
             </div>
             <div class="festival-texto">
-              <h3>AnimaTre</h3>
-              <p class="festival-provincia">Chubut</p>
-              <p>PROVISORIO: texto descriptivo.</p>
-              <a href="https://www.instagram.com/anima_tre/" target="_blank" rel="noopener">Sitio del festival</a>
+              <h3><a href="https://www.instagram.com/anima_tre/" target="_blank" rel="noopener">AnimaTre</a></h3>
+              <p>Festival Internacional de Cine Animado organizado por el área de Cultura de la Municipalidad de Trelew. La programación es fruto de una curaduría anual en la que se evalúan cerca de 500 producciones de circuitos y festivales de primer nivel mundial —como Annecy y preseleccionados a los premios Oscar— para ofrecer un panorama diverso en técnicas y géneros, que van desde la comedia y el drama hasta el videoclip.</p>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- Comunidades: dos bloques. La primera tiene que ver con 12 fps; la segunda todavía está por definir.
-           PROVISORIO: títulos y textos. -->
-      <section class="bloque">
-        <h2>Comunidad a 12 fps</h2>
-        <p class="pendiente">PROVISORIO: texto de la comunidad.</p>
-      </section>
+      <!-- Comunidades: dos bloques uno al lado del otro. PROVISORIO: títulos y textos. -->
+      <div class="comunidades">
+        <section class="bloque comunidad">
+          <h2>Comunidad a 12 fps</h2>
+          <img class="comunidad-imagen" src="../img/festivales/cluba12fps.png" width="693" height="554" loading="lazy" alt="Ilustración de la comunidad Club a 12 fps">
+          <p class="pendiente">Club de artistas autogestivo coordinado por Maca Mercado y Bruce Caruso. Organizan y promocionan distintos eventos y charlas tanto presenciales como virtuales. Cuentan con un Instagram y un canal de Discord. Encontrá más información en este <a href="https://linktr.ee/club12fps" target="_blank" rel="noopener">LinkTree</a>.</p>
+        </section>
 
-      <section class="bloque">
-        <h2>Comunidad a pensar</h2>
-        <p class="pendiente">PROVISORIO: texto de la comunidad.</p>
-      </section>
+        <section class="bloque comunidad">
+          <h2 class="titulo-derecha">Te de productores</h2>
+          <img class="comunidad-imagen" src="../img/festivales/tedeproductorxs.jpg" width="747" height="747" loading="lazy" alt="Logo de Té de productores">
+          <p class="pendiente">Espacio para Productorxs y gestores de animación. Se reúnen una vez al mes a tomar un té y a hablar de producción de animación. Buscan usar el espacio para divulgación, charlas y workshops. Encontrá más información en este <a href="https://linktr.ee/tedeproductorxs" target="_blank" rel="noopener">LinkTree</a>.</p>
+        </section>
+      </div>
     </main>
 
     <footer>
@@ -186,5 +204,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/festivales.js"></script>
 </body>
 </html>
