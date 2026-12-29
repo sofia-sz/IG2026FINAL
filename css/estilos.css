@@ -2791,13 +2791,13 @@ footer {
 }
 
 .tarjetas.tarjetas-enlace > article.bloque.tarjeta-produccion {
-  background-image: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.6)), url("../img/circuito/produccion.png");
+  background-image: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.6)), url("../img/produccion/layout.png");
   background-size: cover;
   background-position: center;
 }
 
 .tarjetas.tarjetas-enlace > article.bloque.tarjeta-circulacion {
-  background-image: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.6)), url("../img/circuito/circulacion.webp");
+  background-image: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.6)), url("../img/circulacion/annecey.webp");
   background-size: cover;
   background-position: center;
 }
