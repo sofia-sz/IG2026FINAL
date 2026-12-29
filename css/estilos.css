@@ -2849,3 +2849,12 @@ footer {
   background-size: cover;
   background-position: center;
 }
+
+.bajada + section.tarjetas-una {
+  margin: 2.5rem 1.5rem 2rem;
+}
+
+#form-contacto .btn {
+  display: block;
+  margin-left: auto;
+}
