@@ -2837,3 +2837,15 @@ footer {
 .glosario {
   margin: 0 1.5rem;
 }
+
+.tarjetas.tarjetas-enlace > article.tarjeta-tablero {
+  background-image: linear-gradient(rgba(26,26,26,0.6), rgba(26,26,26,0.6)), url("../img/hero-tablero.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.tarjetas.tarjetas-enlace > article.tarjeta-recursos {
+  background-image: linear-gradient(rgba(26,26,26,0.6), rgba(26,26,26,0.6)), url("../img/recursos/krita.webp");
+  background-size: cover;
+  background-position: center;
+}
