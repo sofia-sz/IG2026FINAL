@@ -2786,9 +2786,8 @@ footer {
   }
 }
 
-.tarjetas.tarjetas-circuito {
-  margin-top: 2.5rem;
-  margin-bottom: 2.5rem;
+.tarjetas.tarjetas-indice {
+  margin: 2.5rem 1.5rem;
 }
 
 .tarjetas.tarjetas-enlace > article.bloque.tarjeta-produccion {
@@ -2809,4 +2808,32 @@ footer {
   font-size: 3rem;
   line-height: 1;
   color: var(--color-superficie);
+}
+
+.tarjetas.tarjetas-enlace > article.bloque.tarjeta-cronologia {
+  background-image: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.6)), url("../img/cronologia/pantriste.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.tarjetas.tarjetas-enlace > article.bloque.tarjeta-estudios {
+  background-image: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.6)), url("../img/estudios/clubcamping.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.tarjetas.tarjetas-enlace > article.bloque.tarjeta-festivales {
+  background-image: linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.6)), url("../img/festivales/bitbang.png");
+  background-size: cover;
+  background-position: 50% 80%;
+}
+
+@media (max-width: 767.98px) {
+  .tarjetas.tarjetas-enlace > article.bloque h3 a {
+    hyphens: manual;
+  }
+}
+
+.glosario {
+  margin: 0 1.5rem;
 }
